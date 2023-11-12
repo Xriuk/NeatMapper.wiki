@@ -1,3 +1,5 @@
+This page applies to the package [NeatMapper.EntityFrameworkCore](https://github.com/Xriuk/NeatMapper/blob/main/src/NeatMapper.EntityFrameworkCore)
+
 # Entities retrieval mode
 
 Entities can be retrieved (or created) in different ways.
