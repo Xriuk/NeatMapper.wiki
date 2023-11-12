@@ -1,6 +1,7 @@
 # Automatic collection maps
 
 When you create a map you can also map collections of the types, even nested, automatically.
+When you create an async map, the same happens for async collection maps.
 
 ```csharp
 // Create a new list
