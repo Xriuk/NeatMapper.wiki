@@ -88,9 +88,7 @@ public class MyMaps :
     }
 }
 
-IMapper mapper = new Mapper(new MapperConfigurationOptions {
-    ScanTypes = new List<Type> { typeof(Maps), ... }
-});
+...
 
 // Map to an existing collection using the match map
 mapper.Map<IList<Category>, ICollection<CategoryDto>>(myCategories, myCategoryDtos);
@@ -98,6 +96,10 @@ mapper.Map<IList<Category>, ICollection<CategoryDto>>(myCategories, myCategoryDt
 // Map to an existing collection using a custom matching method
 mapper.Map(myCategories, myCategoryDtos, (source, destination, context) => source?.Code == destination?.Code);
 ```
+
+You can also match whole hierarchies by creating a `IHierarchyMatchMap<TSource, TDestination>` (or `IHierarchyMatchMapStatic<TSource, TDestination>` if you're on .NET 7 or greater), this will be applied to the specified types and all types derived from them.
+
+# Destination collection cleanup
 
 Any element in the destination collection which do not have a corresponding element
 in the source collection is removed by default, you can disable this
