@@ -12,5 +12,6 @@ You can add maps by configuring the following options:
 - `CustomNewAdditionalMapsOptions`
 - `CustomMergeAdditionalMapsOptions`
 - `CustomMatchAdditionalMapsOptions`
+- `CustomHierarchyMatchAdditionalMapsOptions`
 - `CustomAsyncNewAdditionalMapsOptions`
 - `CustomAsyncMergeAdditionalMapsOptions`
