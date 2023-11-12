@@ -1,5 +1,7 @@
 You can map derived or nested objects (even recursively) by reusing existing maps to keep your code DRY.
 
+# Nested maps
+
 For this you can use the `IMapper` (or `IAsyncMapper`) instance you will find in the mapping context. In case of async maps you should also pass down the provided `CancellationToken` to allow interrupting async operations if needed.
 
 ```csharp
@@ -30,6 +32,8 @@ public class MyMaps :
     }
 }
 ```
+
+# Hierarchy maps
 
 You could even map hierarchies by reusing existing maps.
 
