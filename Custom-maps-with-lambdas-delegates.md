@@ -7,3 +7,10 @@ services.ConfigureAll<CustomNewAdditionalMapsOptions>(o => o.AddMap<string, int>
 
 mapper.Map<string, int>("Hello world"); // 11
 ```
+
+You can add maps by configuring the following options:
+- `CustomNewAdditionalMapsOptions`
+- `CustomMergeAdditionalMapsOptions`
+- `CustomMatchAdditionalMapsOptions`
+- `CustomAsyncNewAdditionalMapsOptions`
+- `CustomAsyncMergeAdditionalMapsOptions`
