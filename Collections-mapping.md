@@ -114,3 +114,21 @@ mapper.Map<IList<Category>, ICollection<CategoryDto>>(myCategories, myCategoryDt
     }
 });
 ```
+
+# Async parallelization
+
+Generally, whenever possible a specific collection map should be created to handle parallel operations.
+However, when this is not possible, async automatic collection maps can be parallelized to improve performance for long-running tasks.
+This can be done by configuring `AsyncCollectionMappersOptions` like below or specified for individual maps.
+
+```csharp
+// Global settings via DI
+services.ConfigureAll<AsyncCollectionMappersOptions>(o => MaxParallelMappings = 10);
+
+// Single mapping override
+mapper.Map<IList<Entity>, List<EntityDto>>(myEntities, new object[]{
+    new AsyncCollectionMappersOptions{
+        RemoveNotMatchedDestinationElements = 10
+    }
+});
+```
