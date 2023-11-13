@@ -5,7 +5,7 @@ This page applies to the package [NeatMapper.EntityFrameworkCore](https://github
 Entities can be retrieved (or created) in different ways.
 
 - **Local**: the entities will be queried only locally in the entities already tracked by the context, no calls to the db will be made, if the entities are not found `null` will be returned.
-- **LocalOrAttach**: the entities will be queried locally like above, and if not found new entities will be created (or the provided entities will be used) and attached to the context with just their keys set and in Unchanges state. No calls to the db will be made and no null entities will be returned. This is useful when you need to update entities without querying them, this way you can set the properties you need and only they will be sent to the db to be updated.
+- **LocalOrAttach**: the entities will be queried locally like above, and if not found new entities will be created (or the provided entities will be used) and attached to the context with just their keys set and in `Unchanged` state. No calls to the db will be made and no null entities will be returned. This is useful when you need to update entities without querying them, this way you can set the properties you need and only they will be sent to the db to be updated.
 - **LocalOrRemote** (the default): the entities will be queried locally like above, and if not found they will be queried on the db, a single db call will be made, if the entities are not found `null` will be returned.
 - **Remote**: the entities will be queried only remotely, the context will then handle merging them with already tracked entities, a single db call will be made, if the entities are not found `null` will be returned.
 
