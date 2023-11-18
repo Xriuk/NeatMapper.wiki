@@ -10,7 +10,7 @@ The custom classes then should be registered in the DI container to allow inject
 
 ```csharp
 services.AddNeatMapper();
-services.ConfigureAll<CompositeMapperOptions>(o => o.Mappers.Add(new MyCustomMapper()));
+services.ConfigureAll<CompositeMapperOptions>(o => o.Mappers.Insert(0, new MyCustomMapper()));
 ```
 
 The options which can be configured this way are the following:
