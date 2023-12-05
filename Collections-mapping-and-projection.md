@@ -127,6 +127,8 @@ mapper.Map<IList<Category>, ICollection<CategoryDto>>(myCategories, myCategoryDt
 
 # Async parallelization
 
+The below **does not apply** to projectors.
+
 Generally, whenever possible a specific collection map should be created to handle parallel operations.
 However, when this is not possible, async automatic collection maps can be parallelized to improve performance for long-running tasks.
 This can be done by configuring `AsyncCollectionMappersOptions` like below or specified for individual maps.
