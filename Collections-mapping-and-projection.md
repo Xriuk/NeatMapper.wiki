@@ -2,6 +2,7 @@
 
 When you create a map you can also map collections of the types, even nested, automatically.
 When you create an async map, the same happens for async collection maps.
+The same applies to projection maps too.
 
 ```csharp
 // Create a new list
@@ -51,7 +52,11 @@ public class MyMaps :
 }
 ```
 
-# Match elements in collections
+Projectors in addition to regular collection mapping also supports `IQueryable<T>`.
+
+# Match elements in collections 
+
+The below **does not apply** to projectors.
 
 When merging to an existing collection, by default all the object present are removed and new ones are mapped and added (by using `INewMap<TSource, TDestination>` or `IMergeMap<TSource, TDestination>` in this order).
 
@@ -100,6 +105,8 @@ mapper.Map(myCategories, myCategoryDtos, (source, destination, context) => sourc
 You can also match whole hierarchies by creating a `IHierarchyMatchMap<TSource, TDestination>` (or `IHierarchyMatchMapStatic<TSource, TDestination>` if you're on .NET 7 or greater), this will be applied to the specified types and all types derived from them.
 
 # Destination collection cleanup
+
+The below **does not apply** to projectors.
 
 Any element in the destination collection which do not have a corresponding element
 in the source collection is removed by default, you can disable this
