@@ -1,4 +1,4 @@
-This page applies to the package [NeatMapper.EntityFrameworkCore](https://github.com/Xriuk/NeatMapper/blob/main/src/NeatMapper.EntityFrameworkCore)
+This page applies to the package [NeatMapper.EntityFrameworkCore](https://github.com/Xriuk/NeatMapper/blob/main/src/NeatMapper.EntityFrameworkCore).
 
 # Entities retrieval mode
 
@@ -10,7 +10,7 @@ Entities can be retrieved (or created) in different ways.
 - **Remote**: the entities will be queried only remotely, the context will then handle merging them with already tracked entities, a single db call will be made, if the entities are not found `null` will be returned.
 
 ```csharp
-services.ConfigureAll<EntityFrameworkCoreOptions>(o => o.EntitiesRetrievalMode = EntitiesRetrievalMode.LocalOrAttach);
+services.Configure<EntityFrameworkCoreOptions>(o => o.EntitiesRetrievalMode = EntitiesRetrievalMode.LocalOrAttach);
 
 ...
 
