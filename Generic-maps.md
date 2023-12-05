@@ -27,10 +27,10 @@ public class MyGenericMaps<T1> :
 ...
 
 // If you add all available maps the generic types will be automatically included
-services.ConfigureAll<CustomMapsOptions>(o => o.TypesToScan = Assembly.GetExecutingAssembly().GetTypes().ToList() );
+services.Configure<CustomMapsOptions>(o => o.TypesToScan = Assembly.GetExecutingAssembly().GetTypes().ToList() );
 
 // If you add specific maps you can add the generic types by specifying the open generic type of the map (without arguments)
-services.ConfigureAll<CustomMapsOptions>(o => o.TypesToScan = new List<Type>{ typeof(MyGenericMaps<>), ... });
+services.Configure<CustomMapsOptions>(o => o.TypesToScan = new List<Type>{ typeof(MyGenericMaps<>), ... });
 
 // Map any type
 var myGenericClassDto1 = mapper.Map<MyGenericClass<int>, MyGenericClassDto<int>>(myGenericClass1);
@@ -101,7 +101,7 @@ var myGenericClassDto1 = mapper.Map<MyGenericClass<int>, MyGenericClassDto<int>>
 var myGenericClassDto3 = mapper.Map<MyGenericClass<Product>, MyGenericClassDto<Product>>(myGenericClass3);
 ```
 
-Generic types also supports [automatic collection maps](https://github.com/Xriuk/NeatMapper/wiki/Collections-mapping#automatic-collection-maps) and [matchers](https://github.com/Xriuk/NeatMapper/wiki/Collections-mapping#match-elements-in-collections) (which can be generic or explicit too).
+Generic types also supports [automatic collection maps](https://github.com/Xriuk/NeatMapper/wiki/Collections-mapping-and-projection#automatic-collection-maps) and [matchers](https://github.com/Xriuk/NeatMapper/wiki/Collections-mapping-and-projection#match-elements-in-collections) (which can be generic or explicit too).
 
 If you specify an explicit map for two generic types this map will be used instead,
 this allows to define specific mapping for specific types.
