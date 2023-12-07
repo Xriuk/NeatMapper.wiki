@@ -29,7 +29,7 @@ You can still create both maps for the given types if you need specific behaviou
 If you only define an `IProjectionMap<TSource, TDestination>` for two given types it can also be used to map them: the generated expression can be compiled into a delegate, which can be used to create a new object from an existing one, instead of defining a separate `INewMap<TSource, TDestination>` for the same types.
 
 ```csharp
-Expression<Func<Category?, CategoryDto?>> IProjectionMap<Category, CategoryDto>.Map(ProjectionContext context){
+Expression<Func<Category?, CategoryDto?>> IProjectionMap<Category, CategoryDto>.Project(ProjectionContext context){
     return source => source == null ? null : new CategoryDto { ... };
 }
 
