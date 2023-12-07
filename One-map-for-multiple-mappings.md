@@ -1,9 +1,8 @@
-If you only define an `IMergeMap<TSource, TDestination>` for two given types
-it can also be used when creating a new object instead of defining a separate
-`INewMap<TSource, TDestination>` for the same types.
+# MergeMap to NewMap
 
-In this case a destination object will be created automatically,
-so for this to work a parameterless constructor is required.
+If you only define an `IMergeMap<TSource, TDestination>` for two given types it can also be used when creating a new object instead of defining a separate `INewMap<TSource, TDestination>` for the same types.
+
+In this case a destination object will be created automatically, so for this to work a parameterless constructor is required.
 
 ```csharp
 CategoryDto? IMergeMap<Category, CategoryDto>.Map(Category? source, CategoryDto? destination, MappingContext context){
@@ -19,9 +18,25 @@ CategoryDto? IMergeMap<Category, CategoryDto>.Map(Category? source, CategoryDto?
 // Map to an existing object
 mapper.Map<Category, CategoryDto>(myCategory, myCategoryDto);
 
-// Create a new object
+// Or create a new object
 var myProductDto = mapper.Map<Category, CategoryDto>(myProduct);
 ```
 
-You can still create both maps for the given types if you need specific behaviour
-in one case or the other.
+You can still create both maps for the given types if you need specific behaviour in one case or the other.
+
+# ProjectionMap to NewMap
+
+If you only define an `IProjectionMap<TSource, TDestination>` for two given types it can also be used to map them: the generated expression can be compiled into a delegate, which can be used to create a new object from an existing one, instead of defining a separate `INewMap<TSource, TDestination>` for the same types.
+
+```csharp
+Expression<Func<Category?, CategoryDto?>> IProjectionMap<Category, CategoryDto>.Map(ProjectionContext context){
+    return source => source == null ? null : new CategoryDto { ... };
+}
+
+
+// Create a projection expression
+var expr = projector.Project<Category, CategoryDto>();
+
+// Or create a new object
+var myProductDto = mapper.Map<Category, CategoryDto>(myProduct);
+```
