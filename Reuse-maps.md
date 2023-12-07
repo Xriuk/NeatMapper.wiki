@@ -68,3 +68,54 @@ public class MyMaps :
     }
 }
 ```
+
+# Nested projections
+
+When creating projection expression you can reuse existing maps by using the `NestedProjector` instance you will find in the projection context.
+When the final map will be created the nested projector map will be replaced with the actual nested expression inline.
+
+```csharp
+public class MyMaps :
+    IProjectionMap<Category, CategoryDto>,
+    IProjectionMap<Product, ProductDto>
+{
+
+    Expression<Func<Category?, CategoryDto?>> IProjectionMap<Category, CategoryDto>.Project(ProjectionContext context){
+        return source => source == null ?
+            null : 
+            new CategoryDto{
+                Id = source.Id,
+                ...
+            };
+    }
+
+    Expression<Func<Product?, ProductDto?> IProjectionMap<Product, ProductDto>.Project(ProjectionContext context){
+        return source => source == null ?
+            null : 
+            new ProductDto{
+                Code = source.Code,
+                Category = context.Projector.Project<Category, CategoryDto>(source.Category),
+                ...
+            };
+        }
+    }
+}
+```
+
+The compiled expression will look like this:
+
+```csharp
+source => source == null ?
+    null : 
+    new ProductDto{
+        Code = source.Code,
+        Category = source.Category == null ?
+            null : 
+            new CategoryDto{
+                Id = source.Category.Id,
+                ...
+            },
+        ...
+    };
+}
+```
