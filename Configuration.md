@@ -67,4 +67,4 @@ This is not an option, but a context created by mappers which use other projecto
 
 ## {CustomOptions}
 
-Additional options can be created by the users by using custom classes and checked for in their own maps/mappers via context., they can be passed along other `options.MappingOptions.GetOptions<MyOptions>()`.
+Additional options can be created by the users by using custom classes and checked for in their own maps/mappers via `options.MappingOptions.GetOptions<MyOptions>()`, they can be passed along other options.
