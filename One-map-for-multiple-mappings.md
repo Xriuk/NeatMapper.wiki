@@ -38,5 +38,5 @@ Expression<Func<Category?, CategoryDto?>> IProjectionMap<Category, CategoryDto>.
 var expr = projector.Project<Category, CategoryDto>();
 
 // Or create a new object
-var myProductDto = mapper.Map<Category, CategoryDto>(myProduct);
+var myCategoryDto = mapper.Map<Category, CategoryDto>(myCategory);
 ```
