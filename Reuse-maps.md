@@ -119,3 +119,4 @@ source => source == null ?
     };
 }
 ```
+Be careful with nesting map as this can lead to complex evaluations when the expression will be parsed/translated.
