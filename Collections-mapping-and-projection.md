@@ -15,7 +15,7 @@ var myProductDtoList = mapper.Map<IEnumerable<IEnumerable<Product>>, List<List<P
 mapper.Map<IList<Category>, ICollection<CategoryDto>>(myCategories, myCategoryDtos);
 ```
 
-This works with (mostly) all collections, interfaces, even read-only and custom ones (provided that they have a parameterless constructor).
+This works with (mostly) all collections, interfaces, even read-only and custom ones (provided that they have a parameterless constructor for mapping and a constructor which accepts an IEnumerable<T> for projections).
 
 The only limitation is that you <u>cannot map</u> to an existing read-only collection.
 
@@ -51,8 +51,6 @@ public class MyMaps :
     var myProductDtoList = mapper.Map<IEnumerable<Product>, List<ProductDto>>(myProducts);
 }
 ```
-
-Projectors in addition to regular collection mapping also supports `IQueryable<T>`.
 
 # Match elements in collections 
 
@@ -124,6 +122,25 @@ mapper.Map<IList<Category>, ICollection<CategoryDto>>(myCategories, myCategoryDt
     }
 });
 ```
+
+# Lazy collection mapping
+
+In all of the above maps collections are mapped fully, but you may also map only the elements you need while you enumerate the destination collection, for this you can use the `Project` extension methods. This works only for maps to new collections.
+
+```csharp
+// Create a new lazy-projected enumerable
+var myProductDtoEnumerable = myProducts.Project<ProductDto>(mapper);
+
+// Map the first 3 elements into an array
+var myProductDtoArray = myProductDtoEnumerable.Take(3).ToArray();
+
+// Loop through the projected elements by mapping them as needed (the first 3 elements get mapped again, because they are not cached)
+foreach(var myProductDto in myProductDtoEnumerable){
+    // Here you may exit based on conditions, thus not mapping the whole collection
+}
+```
+
+Like for every IEnumerable, keep in mind that everytime you enumerate it, it gets mapped again.
 
 # Async parallelization
 
