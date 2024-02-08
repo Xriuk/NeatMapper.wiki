@@ -134,7 +134,8 @@ var myProductDtoEnumerable = myProducts.Project<ProductDto>(mapper);
 // Map the first 3 elements into an array
 var myProductDtoArray = myProductDtoEnumerable.Take(3).ToArray();
 
-// Loop through the projected elements by mapping them as needed (the first 3 elements get mapped again, because they are not cached)
+// Loop through the projected elements by mapping them as needed
+// (the first 3 elements get mapped again, because they are not cached)
 foreach(var myProductDto in myProductDtoEnumerable){
     // Here you may exit based on conditions, thus not mapping the whole collection
 }
