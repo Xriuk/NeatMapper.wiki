@@ -19,7 +19,7 @@ CategoryDto? IMergeMap<Category, CategoryDto>.Map(Category? source, CategoryDto?
 mapper.Map<Category, CategoryDto>(myCategory, myCategoryDto);
 
 // Or create a new object
-var myProductDto = mapper.Map<Category, CategoryDto>(myProduct);
+var myProductDto = mapper.Map<Category, CategoryDto>(myCategory);
 ```
 
 You can still create both maps for the given types if you need specific behaviour in one case or the other.
