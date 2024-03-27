@@ -157,8 +157,8 @@ services.Configure<AsyncCollectionMappersOptions>(o => MaxParallelMappings = 10)
 
 // Single mapping override
 mapper.Map<IList<Entity>, List<EntityDto>>(myEntities, new object[]{
-    new AsyncCollectionMappersOptions{
-        RemoveNotMatchedDestinationElements = 10
+    new AsyncCollectionMappersMappingOptions{
+        MaxParallelMappings = 10
     }
 });
 ```
