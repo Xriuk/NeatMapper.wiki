@@ -113,7 +113,7 @@ or specific for each mapping.
 
 ```csharp
 // Global settings via DI
-services.ConfigureAll<MergeCollectionsOptions>(o => RemoveNotMatchedDestinationElements = false);
+services.Configure<MergeCollectionsOptions>(o => RemoveNotMatchedDestinationElements = false);
 
 // Single mapping override
 mapper.Map<IList<Category>, ICollection<CategoryDto>>(myCategories, myCategoryDtos, new object[]{
@@ -153,7 +153,7 @@ This can be done by configuring `AsyncCollectionMappersOptions` like below or sp
 
 ```csharp
 // Global settings via DI
-services.ConfigureAll<AsyncCollectionMappersOptions>(o => MaxParallelMappings = 10);
+services.Configure<AsyncCollectionMappersOptions>(o => MaxParallelMappings = 10);
 
 // Single mapping override
 mapper.Map<IList<Entity>, List<EntityDto>>(myEntities, new object[]{
