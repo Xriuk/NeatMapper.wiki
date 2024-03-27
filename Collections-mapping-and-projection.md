@@ -145,9 +145,7 @@ Like for every IEnumerable, keep in mind that everytime you enumerate it, it get
 
 # Async parallelization
 
-The below **does not apply** to projectors.
-
-Generally, whenever possible a specific collection map should be created to handle parallel operations.
+Generally, whenever possible a specific async collection map should be created to handle parallel operations.
 However, when this is not possible, async automatic collection maps can be parallelized to improve performance for long-running tasks.
 This can be done by configuring `AsyncCollectionMappersOptions` like below or specified for individual maps.
 
