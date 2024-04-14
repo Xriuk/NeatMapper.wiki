@@ -1,0 +1,1 @@
+All the documentation has been moved to the new website: https://www.neatmapper.org
